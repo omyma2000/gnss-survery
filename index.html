@@ -10,21 +10,21 @@
 :root{--bg:#f4f0e6;--card:#fffdf8;--ink:#1d2b2a;--mut:#5c6b69;--line:#d9d2bf;--pri:#0f4c4a;--acc:#c27a1c;--sel:#e3f0ee}
 @media(prefers-color-scheme:dark){:root{--bg:#101a19;--card:#172423;--ink:#eaf0ee;--mut:#9fb2af;--line:#2c4240;--pri:#5fc4bd;--acc:#e0a04a;--sel:#1f3a38}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;line-height:1.7;font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;line-height:1.7;font-size:16px;overflow-x:hidden;word-wrap:break-word;overflow-wrap:break-word}
 header{background:var(--pri);color:#fff;padding:28px 18px 22px;border-bottom:5px solid var(--acc);background-image:repeating-radial-gradient(circle at 15% 120%,transparent 0 22px,rgba(255,255,255,.06) 22px 23px)}
 @media(prefers-color-scheme:dark){header{color:#0b1514}}
 header h1{margin:0 auto;max-width:760px;font-size:1.45rem;line-height:1.5}
-main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+main{max-width:760px;margin:0 auto;padding:16px 14px 60px;width:100%}
 .intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
 .intro p{margin:.4rem 0} .intro .note{color:var(--mut);font-size:.93rem}
 h2{font-size:1.1rem;color:var(--pri);margin:28px 0 10px;padding-right:10px;border-right:4px solid var(--acc)}
-fieldset.q{border:1px solid var(--line);background:var(--card);border-radius:12px;margin:0 0 12px;padding:14px}
-legend{display:flex;gap:10px;align-items:flex-start;padding:0 4px;font-weight:700;float:right;width:100%;margin-bottom:8px}
+fieldset.q{border:1px solid var(--line);background:var(--card);border-radius:12px;margin:0 0 12px;padding:14px;min-width:0;width:100%}
+legend{display:flex;gap:10px;align-items:flex-start;padding:0 4px;font-weight:700;width:100%;margin-bottom:8px;box-sizing:border-box}
 legend b{flex:none;min-width:30px;height:30px;border-radius:15px;background:var(--pri);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
 @media(prefers-color-scheme:dark){legend b{color:#0b1514}}
-.q>div{clear:both}
 .list{display:flex;flex-direction:column;gap:7px}
-.opt{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:400}
+.opt{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:400;word-break:break-word}
+.opt span{flex:1}
 .opt:has(input:checked){background:var(--sel);border-color:var(--pri)}
 .opt input[type=radio],.opt input[type=checkbox]{accent-color:var(--pri);width:18px;height:18px;flex:none;margin:0}
 .pills{display:flex;flex-wrap:wrap;gap:6px} .pills .opt{flex:1 1 auto;justify-content:center;text-align:center;padding:8px 10px;font-size:.92rem}
@@ -39,6 +39,13 @@ button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;backg
 @media(prefers-color-scheme:dark){button{color:#0b1514}}
 .hp{position:absolute;left:-9999px;opacity:0;height:0}
 .thanks{text-align:center;color:var(--mut);margin-top:22px}
+
+/* تعديلات خاصة للموبايل لضمان التجاوب */
+@media(max-width: 600px) {
+    main{padding:10px 8px 60px;}
+    fieldset.q{padding:10px;}.pills.likert .opt{flex:1 1 45%;} /* جعل خيارات المقياس تأخذ مساحة أفضل */
+    .opt{padding:8px 10px;}
+}
 </style>
 </head>
 <body>
@@ -74,7 +81,7 @@ button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;backg
 </div>
 </fieldset>
 <fieldset class="q" data-q="5"><legend><b>5</b><span>نوع المؤسسة أو جهة العمل</span></legend>
-<div class="list"><label class="opt"><input type="radio" name="س5" value="مكتب هندسي أو مساحي" required><span>مكتب هندسي أو مساحي</span></label><label class="opt"><input type="radio" name="س5" value="شركة مقاولات" required><span>شركة مقاولات</span></label><label class="opt"><input type="radio" name="س5" value="جهة حكومية" required><span>جهة حكومية</span></label><label class="opt"><input type="radio" name="س5" value="شركة خاصة" required><span>شركة خاصة</span></label><label class="opt"><input type="radio" name="س5" value="عمل مستقل" required><span>عمل مستقل</span></label><label class="opt"><input type="radio" name="س5" value="طالب / لا أعمل حالياً" required><span>طالب / لا أعمل حالياً</span></label>
+<div class="list"><label class="opt"><input type="radio" name="س5" value="مكتب هندسي أو مساحي" required><span>مكتب هندسي أو مساحي</span></label><label class="opt"><input type="radio" name="س5" value="شركة مقاولات" required><span>شركة مقاولات</span></label><label class="opt"><input type="radio" name="س5" value="جهة حكومية" required><span>جهة حكومية</span></label><label class="opt"><input type="radio" name="س5" value="شركة خاصة" required><span>شركة خاصة</span></label><label class="opt"><input type="radio"name="س5" value="عمل مستقل" required><span>عمل مستقل</span></label><label class="opt"><input type="radio" name="س5" value="طالب / لا أعمل حالياً" required><span>طالب / لا أعمل حالياً</span></label>
 </div>
 </fieldset>
 <fieldset class="q" data-q="6"><legend><b>6</b><span>طبيعة الأعمال المساحية التي تقوم بها غالباً</span></legend>
@@ -97,8 +104,7 @@ button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;backg
 <div class="list"><label class="opt"><input type="radio" name="س9" value="دائماً" required><span>دائماً</span></label><label class="opt"><input type="radio" name="س9" value="غالباً" required><span>غالباً</span></label><label class="opt"><input type="radio" name="س9" value="أحياناً" required><span>أحياناً</span></label><label class="opt"><input type="radio" name="س9" value="نادراً" required><span>نادراً</span></label><label class="opt"><input type="radio" name="س9" value="لا أستخدمها" required><span>لا أستخدمها</span></label>
 </div>
 </fieldset>
-<fieldset class="q" data-q="10"><legend><b>10</b><span>في أي نوع من الأعمال تستخدم أجهزة GPS/GNSS بشكل أكبر؟ (يمكن اختيار أكثر من إجابة)</span></legend>
-<div class="list"><label class="opt"><input type="checkbox" name="س10" value="الرفع المساحي"><span>الرفع المساحي</span></label><label class="opt"><input type="checkbox" name="س10" value="توقيع النقاط والمشاريع"><span>توقيع النقاط والمشاريع</span></label><label class="opt"><input type="checkbox" name="س10" value="أعمال الطرق"><span>أعمال الطرق</span></label><label class="opt"><input type="checkbox" name="س10" value="تحديد الإحداثيات والحدود"><span>تحديد الإحداثيات والحدود</span></label><label class="opt"><input type="checkbox" name="س10" value="إنشاء نقاط التحكم المساحية"><span>إنشاء نقاط التحكم المساحية</span></label>
+<fieldset class="q" data-q="10"><legend><b>10</b><span>في أي نوع من الأعمال تستخدم أجهزة GPS/GNSS بشكل أكبر؟ (يمكن اختيار أكثر من إجابة)</span></legend><div class="list"><label class="opt"><input type="checkbox" name="س10" value="الرفع المساحي"><span>الرفع المساحي</span></label><label class="opt"><input type="checkbox" name="س10" value="توقيع النقاط والمشاريع"><span>توقيع النقاط والمشاريع</span></label><label class="opt"><input type="checkbox" name="س10" value="أعمال الطرق"><span>أعمال الطرق</span></label><label class="opt"><input type="checkbox" name="س10" value="تحديد الإحداثيات والحدود"><span>تحديد الإحداثيات والحدود</span></label><label class="opt"><input type="checkbox" name="س10" value="إنشاء نقاط التحكم المساحية"><span>إنشاء نقاط التحكم المساحية</span></label>
 <label class="opt other"><input type="checkbox" name="س10" value="أخرى"><span>أخرى:</span><input class="txt" type="text" name="س10 - أخرى (تفصيل)" placeholder="اكتب هنا"></label>
 </div>
 </fieldset>
@@ -117,166 +123,11 @@ button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:12px;backg
 </div>
 </fieldset>
 <fieldset class="q" data-q="14"><legend><b>14</b><span>ما أبرز التقنيات والمميزات الحديثة التي سبق لك استخدامها فعلياً في أجهزة GPS/GNSS؟ (يمكن اختيار أكثر من إجابة)</span></legend>
-<div class="list"><label class="opt"><input type="checkbox" name="س14" value="استقبال إشارات عدة أنظمة أقمار صناعية معاً (GPS, GLONASS, Galileo, BeiDou)"><span>استقبال إشارات عدة أنظمة أقمار صناعية معاً (GPS, GLONASS, Galileo, BeiDou)</span></label><label class="opt"><input type="checkbox" name="س14" value="استقبال الإشارات متعددة الترددات (Multi-frequency)"><span>استقبال الإشارات متعددة الترددات (Multi-frequency)</span></label><label class="opt"><input type="checkbox" name="س14" value="تقنية الرصد الشبكي الآني (Network RTK / CORS)"><span>تقنية الرصد الشبكي الآني (Network RTK / CORS)</span></label><label class="opt"><input type="checkbox" name="س14" value="تقنية تحديد الموقع المطلق الدقيق (PPP / PPP-RTK)"><span>تقنية تحديد الموقع المطلق الدقيق (PPP / PPP-RTK)</span></label><label class="opt"><input type="checkbox" name="س14" value="خاصية تعويض الميل دون الحاجة لتسامت العصا رأسياً (Tilt Compensation / IMU)"><span>خاصية تعويض الميل دون الحاجة لتسامت العصا رأسياً (Tilt Compensation / IMU)</span></label><label class="opt"><input type="checkbox" name="س14" value="التوقيع المساحي بالواقع المعزز أو التصوير البصري (AR / Visual Positioning)"><span>التوقيع المساحي بالواقع المعزز أو التصوير البصري (AR / Visual Positioning)</span></label><label class="opt"><input type="checkbox" name="س14" value="الاتصال اللاسلكي ونقل البيانات السحابي (Bluetooth, Wi-Fi, 4G/5G)"><span>الاتصال اللاسلكي ونقل البيانات السحابي (Bluetooth, Wi-Fi, 4G/5G)</span></label><label class="opt"><input type="checkbox" name="س14" value="الربط والتحكم عبر الهواتف الذكية والأجهزة اللوحية"><span>الربط والتحكم عبر الهواتف الذكية والأجهزة اللوحية</span></label><label class="opt"><input type="checkbox" name="س14" value="برامج ميدانية متطورة لإدارة البيانات والخرائط إلكترونياً"><span>برامج ميدانية متطورة لإدارة البيانات والخرائط إلكترونياً</span></label><label class="opt"><input type="checkbox" name="س14" value="تحسين كفاءة البطارية، صغر الحجم، وسهولة الحمل في الميدان"><span>تحسين كفاءة البطارية، صغر الحجم، وسهولة الحمل في الميدان</span></label><label class="opt"><input type="checkbox" name="س14" value="لم أستخدم أياً من هذه التقنيات الحديثة"><span>لم أستخدم أياً من هذه التقنيات الحديثة</span></label>
+<div class="list"><label class="opt"><input type="checkbox" name="س14" value="استقبال إشارات عدة أنظمة أقمار صناعية معاً (GPS, GLONASS, Galileo, BeiDou)"><span>استقبال إشارات عدة أنظمة أقمار صناعية معاً (GPS, GLONASS, Galileo, BeiDou)</span></label><label class="opt"><input type="checkbox" name="س14" value="استقبالالإشارات متعددة الترددات (Multi-frequency)"><span>استقبال الإشارات متعددة الترددات (Multi-frequency)</span></label><label class="opt"><input type="checkbox" name="س14" value="تقنية الرصد الشبكي الآني (Network RTK / CORS)"><span>تقنية الرصد الشبكي الآني (Network RTK / CORS)</span></label><label class="opt"><input type="checkbox" name="س14" value="تقنية تحديد الموقع المطلق الدقيق (PPP / PPP-RTK)"><span>تقنية تحديد الموقع المطلق الدقيق (PPP / PPP-RTK)</span></label><label class="opt"><input type="checkbox" name="س14" value="خاصية تعويض الميل دون الحاجة لتسامت العصا رأسياً (Tilt Compensation / IMU)"><span>خاصية تعويض الميل دون الحاجة لتسامت العصا رأسياً (Tilt Compensation / IMU)</span></label><label class="opt"><input type="checkbox" name="س14" value="التوقيع المساحي بالواقع المعزز أو التصوير البصري (AR / Visual Positioning)"><span>التوقيع المساحي بالواقع المعزز أو التصوير البصري (AR / Visual Positioning)</span></label><label class="opt"><input type="checkbox" name="س14" value="الاتصال اللاسلكي ونقل البيانات السحابي (Bluetooth, Wi-Fi, 4G/5G)"><span>الاتصال اللاسلكي ونقل البيانات السحابي (Bluetooth, Wi-Fi, 4G/5G)</span></label><label class="opt"><input type="checkbox" name="س14" value="الربط والتحكم عبر الهواتف الذكية والأجهزة اللوحية"><span>الربط والتحكم عبر الهواتف الذكية والأجهزة اللوحية</span></label><label class="opt"><input type="checkbox" name="س14" value="برامج ميدانية متطورة لإدارة البيانات والخرائط إلكترونياً"><span>برامج ميدانية متطورة لإدارة البيانات والخرائط إلكترونياً</span></label><label class="opt"><input type="checkbox" name="س14" value="تحسين كفاءة البطارية، صغر الحجم، وسهولة الحمل في الميدان"><span>تحسين كفاءة البطارية، صغر الحجم، وسهولة الحمل في الميدان</span></label><label class="opt"><input type="checkbox" name="س14" value="لم أستخدم أياً من هذه التقنيات الحديثة"><span>لم أستخدم أياً من هذه التقنيات الحديثة</span></label>
 <label class="opt other"><input type="checkbox" name="س14" value="أخرى"><span>أخرى:</span><input class="txt" type="text" name="س14 - أخرى (تفصيل)" placeholder="اكتب هنا"></label>
 </div>
 </fieldset>
 <fieldset class="q" data-q="15"><legend><b>15</b><span>ما مدى معرفتك بالتطورات التالية في أجهزة GPS/GNSS؟</span></legend>
 <div class="row"><div class="rl">تعدد أنظمة الأقمار الصناعية</div><div class="pills"><label class="opt"><input type="radio" name="س15 - تعدد أنظمة الأقمار الصناعية" value="أعرفها جيداً" required><span>أعرفها جيداً</span></label><label class="opt"><input type="radio" name="س15 - تعدد أنظمة الأقمار الصناعية" value="أعرفها إلى حد ما" required><span>أعرفها إلى حد ما</span></label><label class="opt"><input type="radio" name="س15 - تعدد أنظمة الأقمار الصناعية" value="سمعت عنها فقط" required><span>سمعت عنها فقط</span></label><label class="opt"><input type="radio" name="س15 - تعدد أنظمة الأقمار الصناعية" value="لا أعرفها" required><span>لا أعرفها</span></label></div></div>
 <div class="row"><div class="rl">تعدد الترددات</div><div class="pills"><label class="opt"><input type="radio" name="س15 - تعدد الترددات" value="أعرفها جيداً" required><span>أعرفها جيداً</span></label><label class="opt"><input type="radio" name="س15 - تعدد الترددات" value="أعرفها إلى حد ما" required><span>أعرفها إلى حد ما</span></label><label class="opt"><input type="radio" name="س15 - تعدد الترددات" value="سمعت عنها فقط" required><span>سمعت عنها فقط</span></label><label class="opt"><input type="radio" name="س15 - تعدد الترددات" value="لا أعرفها" required><span>لا أعرفها</span></label></div></div>
-<div class="row"><div class="rl">RTK</div><div class="pills"><label class="opt"><input type="radio" name="س15 - RTK" value="أعرفها جيداً" required><span>أعرفها جيداً</span></label><label class="opt"><input type="radio" name="س15 - RTK" value="أعرفها إلى حد ما" required><span>أعرفها إلى حد ما</span></label><label class="opt"><input type="radio" name="س15 - RTK" value="سمعت عنها فقط" required><span>سمعت عنها فقط</span></label><label class="opt"><input type="radio" name="س15 - RTK" value="لا أعرفها" required><span>لا أعرفها</span></label></div></div>
-<div class="row"><div class="rl">Network RTK</div><div class="pills"><label class="opt"><input type="radio" name="س15 - Network RTK" value="أعرفها جيداً" required><span>أعرفها جيداً</span></label><label class="opt"><input type="radio" name="س15 - Network RTK" value="أعرفها إلى حد ما" required><span>أعرفها إلى حد ما</span></label><label class="opt"><input type="radio" name="س15 - Network RTK" value="سمعت عنها فقط" required><span>سمعت عنها فقط</span></label><label class="opt"><input type="radio" name="س15 - Network RTK" value="لا أعرفها" required><span>لا أعرفها</span></label></div></div>
-<div class="row"><div class="rl">PPK</div><div class="pills"><label class="opt"><input type="radio" name="س15 - PPK" value="أعرفها جيداً" required><span>أعرفها جيداً</span></label><label class="opt"><input type="radio" name="س15 - PPK" value="أعرفها إلى حد ما" required><span>أعرفها إلى حد ما</span></label><label class="opt"><input type="radio" name="س15 - PPK" value="سمعت عنها فقط" required><span>سمعت عنها فقط</span></label><label class="opt"><input type="radio" name="س15 - PPK" value="لا أعرفها" required><span>لا أعرفها</span></label></div></div>
-<div class="row"><div class="rl">PPP</div><div class="pills"><label class="opt"><input type="radio" name="س15 - PPP" value="أعرفها جيداً" required><span>أعرفها جيداً</span></label><label class="opt"><input type="radio" name="س15 - PPP" value="أعرفها إلى حد ما" required><span>أعرفها إلى حد ما</span></label><label class="opt"><input type="radio" name="س15 - PPP" value="سمعت عنها فقط" required><span>سمعت عنها فقط</span></label><label class="opt"><input type="radio" name="س15 - PPP" value="لا أعرفها" required><span>لا أعرفها</span></label></div></div>
-<div class="row"><div class="rl">تعويض الميل (Tilt Compensation)</div><div class="pills"><label class="opt"><input type="radio" name="س15 - تعويض الميل (Tilt Compensation)" value="أعرفها جيداً" required><span>أعرفها جيداً</span></label><label class="opt"><input type="radio" name="س15 - تعويض الميل (Tilt Compensation)" value="أعرفها إلى حد ما" required><span>أعرفها إلى حد ما</span></label><label class="opt"><input type="radio" name="س15 - تعويض الميل (Tilt Compensation)" value="سمعت عنها فقط" required><span>سمعت عنها فقط</span></label><label class="opt"><input type="radio" name="س15 - تعويض الميل (Tilt Compensation)" value="لا أعرفها" required><span>لا أعرفها</span></label></div></div>
-<div class="row"><div class="rl">الربط اللاسلكي ونقل البيانات</div><div class="pills"><label class="opt"><input type="radio" name="س15 - الربط اللاسلكي ونقل البيانات" value="أعرفها جيداً" required><span>أعرفها جيداً</span></label><label class="opt"><input type="radio" name="س15 - الربط اللاسلكي ونقل البيانات" value="أعرفها إلى حد ما" required><span>أعرفها إلى حد ما</span></label><label class="opt"><input type="radio" name="س15 - الربط اللاسلكي ونقل البيانات" value="سمعت عنها فقط" required><span>سمعت عنها فقط</span></label><label class="opt"><input type="radio" name="س15 - الربط اللاسلكي ونقل البيانات" value="لا أعرفها" required><span>لا أعرفها</span></label></div></div>
-</fieldset>
-<fieldset class="q" data-q="16"><legend><b>16</b><span>أدى دعم أجهزة GNSS لعدد أكبر من أنظمة الأقمار الصناعية إلى تحسين جودة تحديد المواقع.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س16" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س16" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س16" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س16" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س16" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="17"><legend><b>17</b><span>ساهم استخدام الترددات المتعددة في تطوير أداء أجهزة GNSS وتحسين استقبال الإشارات.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س17" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س17" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س17" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س17" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س17" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="18"><legend><b>18</b><span>ساهمت تقنية RTK في الحصول على إحداثيات دقيقة خلال وقت أقل مقارنة بالطرق التقليدية.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س18" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س18" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س18" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س18" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س18" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="19"><legend><b>19</b><span>ساهم تطور تقنيات تصحيح الأخطاء في تحسين دقة القياسات المساحية.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س19" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س19" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س19" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س19" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س19" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="20"><legend><b>20</b><span>ساهمت تقنية تعويض الميل (Tilt Compensation) في تسهيل قياس النقاط دون الحاجة إلى تسوية العصا بشكل عمودي في كل مرة، ضمن حدود التقنية وظروف استخدامها.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س20" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س20" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س20" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س20" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س20" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="21"><legend><b>21</b><span>ساهم تطور وسائل الاتصال مثل Bluetooth والإنترنت في تسهيل ربط جهاز GNSS بأجهزة التحكم ونقل البيانات.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س21" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س21" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س21" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س21" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س21" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="22"><legend><b>22</b><span>ساهم تطوير البرامج الميدانية في تسهيل تسجيل النقاط وتنظيم البيانات المساحية.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س22" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س22" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س22" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س22" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س22" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="23"><legend><b>23</b><span>ساهم التطور في تخزين البيانات ونقلها إلكترونياً في تقليل الأخطاء الناتجة عن التسجيل اليدوي.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س23" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س23" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س23" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س23" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س23" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="24"><legend><b>24</b><span>أصبحت أجهزة GNSS الحديثة أكثر سهولة في الاستخدام مقارنة بالأجهزة القديمة.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س24" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س24" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س24" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س24" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س24" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="25"><legend><b>25</b><span>ساهم التطور في تصميم أجهزة GNSS في تحسين كفاءة العمل الميداني وسهولة استخدامها.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س25" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س25" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س25" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س25" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س25" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-</section>
-<section><h2>المحور الرابع: أثر التطور التكنولوجي على كفاءة الأعمال المساحية</h2>
-<fieldset class="q" data-q="26"><legend><b>26</b><span>ساهم التطور التكنولوجي في أجهزة GPS/GNSS في زيادة سرعة إنجاز الأعمال المساحية.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س26" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س26" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س26" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س26" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س26" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="27"><legend><b>27</b><span>ساهم التطور التكنولوجي في تحسين دقة تحديد الإحداثيات.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س27" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س27" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س27" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س27" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س27" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="28"><legend><b>28</b><span>أدى تطور الأجهزة إلى تقليل الجهد المبذول أثناء العمل الميداني.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س28" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س28" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س28" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س28" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س28" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="29"><legend><b>29</b><span>ساهمت المميزات الحديثة في تسهيل أعمال الرفع المساحي وتوقيع المشاريع الهندسية.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س29" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س29" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س29" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س29" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س29" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="30"><legend><b>30</b><span>ساعد تطور أجهزة GNSS في تنفيذ الأعمال المساحية في المناطق المفتوحة وعلى مساحات واسعة بكفاءة أكبر.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س30" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س30" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س30" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س30" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س30" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="31"><legend><b>31</b><span>ساهم التطور التكنولوجي في تقليل الاعتماد على بعض الطرق التقليدية في الأعمال المساحية.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س31" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س31" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س31" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س31" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س31" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-</section>
-<section><h2>المحور الخامس: معوقات تطبيق التقنيات الحديثة في أجهزة GPS/GNSS</h2>
-<fieldset class="q" data-q="32"><legend><b>32</b><span>ارتفاع أسعار أجهزة GNSS الحديثة يحد من انتشار استخدامها في الأعمال المساحية.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س32" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س32" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س32" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س32" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س32" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="33"><legend><b>33</b><span>قلة التدريب والخبرة تشكل عائقاً أمام الاستفادة من التقنيات الحديثة في أجهزة GNSS.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س33" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س33" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س33" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س33" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س33" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="34"><legend><b>34</b><span>ضعف شبكة الإنترنت أو الاتصال يؤثر في استخدام بعض تقنيات تحديد المواقع الحديثة.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س34" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س34" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س34" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س34" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س34" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="35"><legend><b>35</b><span>المباني والأشجار والعوائق تؤثر في استقبال إشارات الأقمار الصناعية وتحد من كفاءة الأجهزة.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س35" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س35" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س35" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س35" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س35" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="36"><legend><b>36</b><span>عدم توفر الأجهزة الحديثة في بعض المؤسسات يحد من تطبيق التطورات التكنولوجية في الأعمال المساحية.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س36" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س36" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س36" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س36" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س36" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="37"><legend><b>37</b><span>صعوبة صيانة الأجهزة وتحديث برامجها تؤثر في استمرار استخدامها والاستفادة من مميزاتها.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س37" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س37" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س37" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س37" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س37" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="38"><legend><b>38</b><span>بعض الأعمال المساحية لا يمكن تنفيذها باستخدام أجهزة GPS/GNSS وحدها، رغم تطورها التكنولوجي.</span></legend>
-<div class="pills likert"><label class="opt"><input type="radio" name="س38" value="موافق بشدة" required><span>موافق بشدة</span></label><label class="opt"><input type="radio" name="س38" value="موافق" required><span>موافق</span></label><label class="opt"><input type="radio" name="س38" value="محايد" required><span>محايد</span></label><label class="opt"><input type="radio" name="س38" value="غير موافق" required><span>غير موافق</span></label><label class="opt"><input type="radio" name="س38" value="غير موافق بشدة" required><span>غير موافق بشدة</span></label>
-</div>
-</fieldset>
-</section>
-<section><h2>المحور السادس: المقارنة مع الأجهزة المساحية التقليدية والتطوير المستقبلي</h2>
-<fieldset class="q" data-q="39"><legend><b>39</b><span>ما الجهاز الذي تفضله في تنفيذ الأعمال المساحية؟</span></legend>
-<div class="list"><label class="opt"><input type="radio" name="س39" value="GPS/GNSS" required><span>GPS/GNSS</span></label><label class="opt"><input type="radio" name="س39" value="Total Station" required><span>Total Station</span></label><label class="opt"><input type="radio" name="س39" value="الميزان المساحي" required><span>الميزان المساحي</span></label><label class="opt"><input type="radio" name="س39" value="استخدام أكثر من جهاز حسب طبيعة العمل" required><span>استخدام أكثر من جهاز حسب طبيعة العمل</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="40"><legend><b>40</b><span>من وجهة نظرك، أي الأجهزة أكثر سرعة في إنجاز الأعمال المساحية في المواقع المفتوحة؟</span></legend>
-<div class="list"><label class="opt"><input type="radio" name="س40" value="GPS/GNSS" required><span>GPS/GNSS</span></label><label class="opt"><input type="radio" name="س40" value="Total Station" required><span>Total Station</span></label><label class="opt"><input type="radio" name="س40" value="متساوية تقريباً" required><span>متساوية تقريباً</span></label><label class="opt"><input type="radio" name="س40" value="يعتمد على طبيعة المشروع" required><span>يعتمد على طبيعة المشروع</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="41"><legend><b>41</b><span>من وجهة نظرك، أي الأجهزة أكثر ملاءمة للأعمال التي تتطلب توقيعاً دقيقاً في المواقع العمرانية أو الأماكن المحجوبة؟</span></legend>
-<div class="list"><label class="opt"><input type="radio" name="س41" value="GPS/GNSS" required><span>GPS/GNSS</span></label><label class="opt"><input type="radio" name="س41" value="Total Station" required><span>Total Station</span></label><label class="opt"><input type="radio" name="س41" value="استخدام الجهازين معاً" required><span>استخدام الجهازين معاً</span></label><label class="opt"><input type="radio" name="س41" value="يعتمد على ظروف الموقع" required><span>يعتمد على ظروف الموقع</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="42"><legend><b>42</b><span>هل ترى أن التطور التكنولوجي في أجهزة GPS/GNSS جعلها أكثر قدرة على منافسة الأجهزة المساحية التقليدية؟</span></legend>
-<div class="list"><label class="opt"><input type="radio" name="س42" value="نعم، بشكل كبير" required><span>نعم، بشكل كبير</span></label><label class="opt"><input type="radio" name="س42" value="نعم، إلى حد ما" required><span>نعم، إلى حد ما</span></label><label class="opt"><input type="radio" name="س42" value="لا" required><span>لا</span></label><label class="opt"><input type="radio" name="س42" value="غير متأكد" required><span>غير متأكد</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="43"><legend><b>43</b><span>هل ترى أن التطورات التكنولوجية في أجهزة GPS/GNSS ساهمت في زيادة الاعتماد عليها في الأعمال المساحية الحديثة؟</span></legend>
-<div class="list"><label class="opt"><input type="radio" name="س43" value="نعم، بشكل كبير" required><span>نعم، بشكل كبير</span></label><label class="opt"><input type="radio" name="س43" value="نعم، إلى حد ما" required><span>نعم، إلى حد ما</span></label><label class="opt"><input type="radio" name="س43" value="لا" required><span>لا</span></label><label class="opt"><input type="radio" name="س43" value="غير متأكد" required><span>غير متأكد</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="44"><legend><b>44</b><span>هل تعتقد أن استمرار التطور التكنولوجي في أجهزة GNSS سيؤدي إلى تحسين الأعمال المساحية مستقبلاً؟</span></legend>
-<div class="list"><label class="opt"><input type="radio" name="س44" value="نعم" required><span>نعم</span></label><label class="opt"><input type="radio" name="س44" value="إلى حد ما" required><span>إلى حد ما</span></label><label class="opt"><input type="radio" name="س44" value="لا" required><span>لا</span></label><label class="opt"><input type="radio" name="س44" value="غير متأكد" required><span>غير متأكد</span></label>
-</div>
-</fieldset>
-<fieldset class="q" data-q="45"><legend><b>45</b><span>هل تنصح باستخدام أجهزة GPS/GNSS الحديثة وتطوير الاعتماد عليها في الأعمال المساحية؟</span></legend>
-<div class="list"><label class="opt"><input type="radio" name="س45" value="نعم" required><span>نعم</span></label><label class="opt"><input type="radio" name="س45" value="نعم، مع استخدام الأجهزة التقليدية عند الحاجة" required><span>نعم، مع استخدام الأجهزة التقليدية عند الحاجة</span></label><label class="opt"><input type="radio" name="س45" value="لا" required><span>لا</span></label><label class="opt"><input type="radio" name="س45" value="حسب نوع المشروع" required><span>حسب نوع المشروع</span></label>
-</div>
-</fieldset>
-</section>
-<button type="submit">إرسال الإجابات</button>
-</form>
-<p class="thanks">شكراً</p>
-</main>
-<script>
-const qs=[...document.querySelectorAll('fieldset.q')];
-function upd(){
-  let d=0;
-  qs.forEach(q=>{
-    const rows=q.querySelectorAll('.row');
-    let ok;
-    if(rows.length) ok=[...rows].every(r=>r.querySelector('input:checked'));
-    else ok=!!q.querySelector('input[type=radio]:checked, input[type=checkbox]:checked');
-    q.dataset.done=ok?1:0; if(ok)d++;
-  });
-  document.getElementById('pi').style.width=(d/qs.length*100)+'%';
-  document.getElementById('pt').textContent='تمت الإجابة عن '+d+' من '+qs.length+' سؤالاً';
-}
-document.getElementById('f').addEventListener('change',upd);upd();
-</script>
-</body>
-</html>
+<div class="row"><div class="rl">RTK</div><div class="pills"><label class="opt"><input type="radio" name="س15 - RTK" value="أعرفها جيداً" required><span>أعرفها جيداً</span></label><label class="opt"><input type="radio" name="س15 - RTK" value="أعرفها إلى حد ما" required><span>أعرفها إلى حد ما</span></label><label class="opt"><input type="radio" name="س15 - RTK" value="سمعت عنها فقط" required><span>سمعت عنها فقط</span></label><label class="opt"><input type="radio" name="س15 - RTK" value="لا أعرفها" required><span>لا أعرفها</span></label></div></div><div class="row"><div class="rl">Network RTK</div><div class="pills"><label class="opt"><input type="radio" name="س15 - Network RTK" value=""
